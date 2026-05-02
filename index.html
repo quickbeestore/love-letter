@@ -1,0 +1,141 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Envelope screen */
+#envelopeScreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.envelope {
+    font-size: 80px;
+    cursor: pointer;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 25px red; }
+}
+
+/* Hidden letter */
+#letter {
+    display: none;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 32px;
+    text-shadow: 0 0 10px pink;
+}
+
+h2 {
+    color: #ffb6c1;
+}
+
+p {
+    max-width: 600px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+.gif {
+    width: 120px;
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Envelope Screen -->
+<div id="envelopeScreen">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p>Click to open</p>
+</div>
+
+<!-- Letter Content -->
+<div id="letter">
+
+<h1>For You ❤️</h1>
+<h2>My Love</h2> <!-- CHANGE NAME -->
+
+<img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+<p>
+I don’t think I ever told you this properly, but you came into my life at a time when I couldn’t even see my own worth.
+I was struggling, lost, and honestly hard to love—even to myself. But you… you chose me anyway. You stayed, you cared,
+and you showed me a kind of love I didn’t think I deserved.
+<br><br>
+You saw something in me when I couldn’t see anything at all, and that changed me more than you probably realize.
+You made me feel like even someone as broken as I was could still be loved, still be held, still matter.
+<br><br>
+I don’t know if I can ever fully explain how much that means to me, but I carry it with me every day.
+No matter what happens, I will always be grateful for the love you gave me when I needed it the most.
+</p>
+
+<img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+<img class="gif" src="https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif">
+
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openLetter() {
+    document.getElementById("envelopeScreen").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("music").play();
+
+    startHearts();
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
